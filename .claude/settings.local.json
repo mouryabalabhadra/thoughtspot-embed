@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p certs)",
+      "Bash(mkcert -install)",
+      "Bash(mkcert -key-file certs/localhost-key.pem -cert-file certs/localhost.pem localhost 127.0.0.1 ::1)",
+      "Read(//Users/mourya.balabhadra/workplace/visual-embed-sdk/**)",
+      "Bash(npm run *)",
+      "Bash(npm link *)",
+      "Bash(npm install *)",
+      "Bash(npm cache *)",
+      "Bash(node -e \"console.log\\(process.arch\\)\")",
+      "Bash(node -e \"require\\('@rolldown/binding-darwin-x64'\\)\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(list\\(d.get\\('optionalDependencies',{}\\).keys\\(\\)\\)\\)\")",
+      "Bash(arch *)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "code-review-graph"
+  ]
+}

@@ -1,0 +1,27 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Force the SDK's internal wrapper div and iframe to fill the container */
+.ts-embed-wrapper > div,
+.ts-embed-wrapper iframe {
+  flex: 1;
+  height: 100% !important;
+  width: 100% !important;
+}
