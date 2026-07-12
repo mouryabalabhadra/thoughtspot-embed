@@ -46,7 +46,7 @@ function App() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const trimmedHost = inputHost.trim().replace(/\/$/, '');
+    const trimmedHost = inputHost.trim().replace(/[/#]+$/, '');
     const trimmedWorksheetId = inputWorksheetId.trim();
     saveHost(trimmedHost);
     saveWorksheetId(trimmedWorksheetId);
