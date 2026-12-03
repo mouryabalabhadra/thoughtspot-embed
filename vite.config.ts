@@ -3,6 +3,14 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { Agent, fetch as undiciFetch } from 'undici'
+
+// Local/dev ThoughtSpot clusters are often reachable only over HTTPS with a
+// self-signed cert, which the browser trusts (via a manual security
+// exception) but Node's fetch rejects by default. Scope the relaxed TLS
+// check to just this dispatcher/agent instead of the process-wide
+// NODE_TLS_REJECT_UNAUTHORIZED env var, so it never weakens other requests.
+const insecureAgent = new Agent({ connect: { rejectUnauthorized: false } })
 
 const reactPath = path.resolve(__dirname, 'node_modules/react')
 const reactDomPath = path.resolve(__dirname, 'node_modules/react-dom')
@@ -46,7 +54,7 @@ export default defineConfig(({ mode }) => {
               }
 
               try {
-                const tokenRes = await fetch(
+                const tokenRes = await undiciFetch(
                   `${host}/callosum/v1/session/auth/token`,
                   {
                     method: 'POST',
@@ -58,6 +66,7 @@ export default defineConfig(({ mode }) => {
                       username,
                       access_level: 'FULL',
                     }),
+                    dispatcher: host.startsWith('https:') ? insecureAgent : undefined,
                   }
                 )
 
